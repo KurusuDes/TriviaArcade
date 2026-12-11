@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+# arte de Grand Fantasia (X-Legend): solo en la rama gh-pages mientras dure la clase
+gf/
+siluetas/
+# capturas de prueba: muestran arte de GF y de personajes reales
+design/*.png

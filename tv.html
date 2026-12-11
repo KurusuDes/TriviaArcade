@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trivia Arcade · Tele</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Chakra+Petch:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+</head>
+<body class="tv">
+  <div class="bg"></div>
+  <header class="tv-head">
+    <span class="logo-sm">Trivia <span>Arcade</span></span>
+    <span class="chip">Código <b id="code-chip">····</b></span>
+    <span class="chip" id="count-players">0 jugando</span>
+    <span class="net" id="net">● conectando</span>
+    <span class="grow"></span>
+    <button class="icon-btn" id="mute" title="Sonido (M)">🔊</button>
+    <button class="icon-btn" id="full" title="Pantalla completa (F)">⛶</button>
+  </header>
+  <main id="stage" class="stage"></main>
+  <div id="flash" class="flash" hidden></div>
+  <footer class="tv-foot">
+    <div id="mini-join" class="mini-join" hidden></div>
+    <span class="muted">Espacio o → para avanzar</span>
+    <button id="next" class="btn">¡Empezar! ▶</button>
+  </footer>
+  <script type="module" src="js/tv.js"></script>
+</body>
+</html>
