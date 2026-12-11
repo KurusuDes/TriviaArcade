@@ -5,3 +5,4 @@ gf/
 siluetas/
 # capturas de prueba: muestran arte de GF y de personajes reales
 design/*.png
+__pycache__/
