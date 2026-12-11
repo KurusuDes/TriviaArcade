@@ -122,7 +122,8 @@ function header(me) {
 
 function statsLine(me) {
   const s = me.stats;
-  return `<div class="stats"><span title="vida">❤️ ${s.vida}</span><span title="ataque">⚔️ ${s.ataque}</span><span title="rapidez">💨 ${s.rapidez}</span><span title="comodines">🍀 ${me.comodines}</span></div>`;
+  const st = (ic, n, lbl) => `<span><b>${ic} ${n}</b><small>${lbl}</small></span>`;
+  return `<div class="stats">${st('❤️', s.vida, 'vida')}${st('⚔️', s.ataque, 'ataque')}${st('💨', s.rapidez, 'rapidez')}${st('🍀', me.comodines, 'comodín')}</div>`;
 }
 
 function hp(cur, max, label) {
@@ -146,7 +147,8 @@ function render() {
     body = resultScreen(v);
   } else if (v.screen === 'final') {
     body = `<div class="ph-center"><div class="hero-prev">${avatarHTML(me, 140, 'bounce')}</div>
-      <h2 class="ph-title">Quedaste ${v.pos}º de ${v.of}</h2>
+      <h2 class="ph-title">${v.pos <= Math.ceil(v.of / 2) ? `Quedaste ${v.pos}º de ${v.of}` : '¡Terminaste la aventura!'}</h2>
+      <p class="ph-sub">Acertaste ${v.correct} ${v.correct === 1 ? 'pregunta' : 'preguntas'}</p>
       <p class="muted">Tu equipo ${G.TEAMS[me.team].name} quedó ${v.teamPos}º · ${me.score} puntos</p>
       ${v.awards.map((a) => `<div class="award"><span class="ai">${a.icon}</span><div><b>${a.title}</b><small>${a.desc}</small></div></div>`).join('')}
       ${statsLine(me)}<p class="muted">¡Gracias por jugar!</p></div>`;
@@ -171,7 +173,7 @@ function answerScreen(v) {
   return `${top}
     <div class="pcross ${answered ? 'done' : ''}">${v.options.map((o, i) => {
       const off = v.disabled.includes(i);
-      const tal = v.tally && v.tally.counts[i] ? `<em>${'👤'.repeat(Math.min(5, v.tally.counts[i]))}</em>` : '';
+      const tal = v.tally && v.tally.counts[i] ? `<em class="tally">👥 ${v.tally.counts[i]}</em>` : '';
       return `<button class="pb d${i} at-${G.DIR_POS[i]} ${off ? 'off' : ''} ${v.answered === i ? 'chosen' : ''}" data-i="${i}" ${off || answered ? 'disabled' : ''}>
         ${btnIcon(i)}<span class="otext">${esc(o)}</span>${tal}</button>`;
     }).join('')}<div class="pclock at-c"><span id="tsec"></span></div></div>
@@ -180,15 +182,15 @@ function answerScreen(v) {
 }
 
 function resultScreen(v) {
-  const icon = v.ok === true ? '✅' : v.ok === false ? '❌' : '⌛';
+  const icon = v.kind === 'opinion' ? (v.ok ? '🎉' : v.chosen === null ? '⌛' : '🗳️') : v.ok === true ? '✅' : v.ok === false ? '❌' : '⌛';
   if (v.kind === 'poll') {
     return `<div class="ph-center"><div class="res-icon pop">${v.chosen !== null ? G.TEMAS[v.chosen].icon : '⌛'}</div>
       <h2 class="ph-title">${v.chosen !== null ? 'Votaste' : 'No votaste'}</h2><p class="muted">${esc(v.note)}</p>
       <div class="hero-prev">${avatarHTML(v.me, 110, 'bounce')}</div></div>`;
   }
-  const title = v.kind === 'opinion' ? (v.ok ? '¡Como la mayoría!' : v.ok === false ? 'La sala pensó distinto' : 'No votaste')
+  const title = v.kind === 'opinion' ? (v.ok ? '¡Como la mayoría!' : v.chosen === null ? 'No votaste' : 'Tu voto fue minoría')
     : v.ok === true ? '¡Correcto!' : v.ok === false ? 'Incorrecto' : 'Se acabó el tiempo';
-  const right = v.okIndex !== null ? `<p class="muted">Respuesta: ${G.DIRS[v.okIndex]} ${esc(v.options[v.okIndex])}</p>` : '';
+  const right = v.okIndex !== null ? `<p class="answer-line d${v.okIndex}">Respuesta ${btnIcon(v.okIndex)} <b>${esc(v.options[v.okIndex])}</b></p>` : '';
   let pickUI = '';
   if (v.offer) {
     pickUI = `<h3 class="ph-sub">¡Elige una pieza!</h3><div class="offer">${v.offer.map((o, i) => `
@@ -203,7 +205,7 @@ function resultScreen(v) {
     <h2 class="ph-title">${title}</h2>
     ${v.pts ? `<p class="gain pop">+${v.pts}</p>` : ''}
     ${v.note ? `<p class="muted">${esc(v.note)}</p>` : ''}
-    ${right}${v.dato ? `<p class="dato"><b>¿Sabías que…?</b> ${esc(v.dato)}</p>` : ''}${duel}${boss}${pickUI}
+    ${v.kind === 'opinion' ? '' : right}${v.dato ? `<p class="dato"><b>¿Sabías que…?</b> ${esc(v.dato)}</p>` : ''}${duel}${boss}${pickUI}
     ${!v.offer ? `<div class="hero-prev">${avatarHTML(v.me, 96, v.picked ? 'bounce' : '')}</div>${statsLine(v.me)}` : ''}
   </div>`;
 }

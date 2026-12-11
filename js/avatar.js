@@ -47,5 +47,5 @@ const BTN_SVG = [
   '<path d="M6.2 6.2 17.8 17.8M17.8 6.2 6.2 17.8"/>',
 ];
 export function btnIcon(i) {
-  return `<span class="dir" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${BTN_SVG[i]}</svg></span>`;
+  return `<span class="dir d${i}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${BTN_SVG[i]}</svg></span>`;
 }

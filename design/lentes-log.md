@@ -5,6 +5,7 @@
 | 2026-12-10 | Idea completa (mensaje de Juan) | idea | L1 2 · L16 3 · L32 2 · L38 2 · L30 2 · L87 2 · L61 2 · L75 3 | Las piezas del héroe dan stats para duelos y jefe (L32, L75, L38) | Aplicado en el prototipo v0.1 |
 | 2026-12-10 | Pedido 2: que no parezca Kahoot + encuesta de tema + siluetas | prototipo | L9 2 · L59 2 · L2 2 · L4 3 · L16 3 · L71 2 · L30 3 · L1 3 | Respuestas en cruz de mando (▲◀▶▼) alrededor de la pregunta, en la tele y en el cel (L9, L59) | Aplicado en v0.2 |
 | 2026-12-10 | Banco y dificultad (pedido de Juan) | prototipo | L31 Desafío 2→4 · L18 Flujo 2→4 · L4 Curiosidad 3→4 | Dificultad adaptativa hacia 40–50 % de aciertos + dato curioso al revelar | Aplicado en v0.3 |
+| 2026-12-10 | Flujo visual completo, playtest simulado (4 alumnos + 8 bots) | prototipo | L57 2→4 · L41 2→4 · L37 2→3 · L55 2→4 · L56 3→4 · L80 2→4 · L59 4 · L18 4 | El ✕ de PlayStation se leía como «incorrecto»: la respuesta va con el ícono en color | Aplicado en v0.5 (design/flujo-visual.md) |
 
 ## Frase de experiencia (L1)
 "Toda la clase grita frente a la tele: lo que marcas en el cel arma a tu héroe y empuja a tu equipo."

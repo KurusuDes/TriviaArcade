@@ -354,7 +354,7 @@ function resolve(st) {
       const a = S.answers.get(p.id);
       const ok = !!a && maj.includes(a.choice);
       if (ok) give(p, 500);
-      S.lastGain.set(p.id, { ok: a ? ok : null, pts: ok ? 500 : 0, note: ok ? '¡Pensaste como la mayoría!' : 'La sala pensó distinto' });
+      S.lastGain.set(p.id, { ok: a ? ok : null, pts: ok ? 500 : 0, note: `La sala eligió: ${maj.map((i) => q.o[i]).join(' y ') || '—'}` });
     }
   } else if (st.k === 'arena') {
     for (const d of S.duels) {
@@ -509,7 +509,7 @@ function viewFor(pid) {
     case 'final': {
       const ts = S.final.teams.filter((t) => t.members);
       return {
-        ...v, screen: 'final', pos, of: ps.length,
+        ...v, screen: 'final', pos, of: ps.length, correct: p.correct,
         teamPos: ts.findIndex((t) => t.id === p.team) + 1,
         awards: S.final.awards.filter((a) => a.player === pid).map(({ icon, title, desc }) => ({ icon, title, desc })),
       };
@@ -692,7 +692,7 @@ function renderLive() {
   } else if (st.k === 'team') {
     live.innerHTML = `<div class="team-res">${S.teamRes.map((r) => `
       <div class="tr ${r.ok ? 'good' : 'bad'} pop" style="--c:${r.team.color}">
-        <b>${r.team.name}</b><span>${r.choice === null ? 'No votó' : `${G.DIRS[r.choice]} ${esc(st.q.o[r.choice])}`}</span><em>${r.ok ? '+600 c/u' : '✗'}</em>
+        <b>${r.team.name}</b><span>${r.choice === null ? 'No votó' : `${btnIcon(r.choice)} ${esc(st.q.o[r.choice])}`}</span><em>${r.ok ? '+600 c/u' : '✗'}</em>
       </div>`).join('')}</div>`;
   } else if (st.k === 'opinion') {
     live.innerHTML = `<p class="hint">Ganan +500 los que pensaron como la mayoría</p>`;
